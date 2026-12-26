@@ -12,6 +12,8 @@ import Marquee from '../components/ui/Marquee';
 import TextAnimate from '../components/ui/TextAnimate';
 import { HighlightChip, ItalicAccent, StrokeText } from '../components/ui/EmphasisText';
 import { GradientStrong, MarkerEmphasis, UnderlineAccent } from '../components/ui/TextDecor';
+import PowerShellSandbox from '../components/PowerShellSandbox';
+import PowerShellQuiz from '../components/PowerShellQuiz';
 
 function getReferenceUrls(labels) {
   return labels
@@ -156,10 +158,20 @@ export default function DayDetail() {
           </p>
           <div className="detail-actions">
             <button className="btn" type="button" onClick={() => toggleDay(day.day)}>
-              {completed ? 'Mark Incomplete' : 'Mark Complete'}
+              {completed ? '✓ Completed (Undo)' : '✓ Mark Complete (+100 XP)'}
             </button>
+            {day.day > 1 && (
+              <Link className="btn btn-ghost" to={`/day/${day.day - 1}`}>
+                ← Day {day.day - 1}
+              </Link>
+            )}
+            {day.day < 30 && (
+              <Link className="btn btn-ghost" to={`/day/${day.day + 1}`}>
+                Day {day.day + 1} →
+              </Link>
+            )}
             <Link className="btn btn-ghost" to="/">
-              Back to Curriculum
+              Curriculum
             </Link>
           </div>
         </div>
@@ -167,6 +179,10 @@ export default function DayDetail() {
       </article>
 
       <Marquee items={[`Day ${day.day}`, day.title, ...day.commands.slice(0, 4)]} />
+
+      <PowerShellSandbox dayNumber={day.day} compact />
+
+      <PowerShellQuiz dayNumber={day.day} />
 
       <MagicCard title="Lecture Block" className="detail-section">
         <p className="eyebrow">

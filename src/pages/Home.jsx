@@ -9,6 +9,9 @@ import TextAnimate from '../components/ui/TextAnimate';
 import AnimatedGradientText from '../components/ui/AnimatedGradientText';
 import { HighlightChip, ItalicAccent, StrokeText } from '../components/ui/EmphasisText';
 import { BlockQuoteLead, GradientStrong, MarkerEmphasis, UnderlineAccent } from '../components/ui/TextDecor';
+import PowerShellSandbox from '../components/PowerShellSandbox';
+import PowerShellQuiz from '../components/PowerShellQuiz';
+import PowerShellDailyToolkit from '../components/PowerShellDailyToolkit';
 
 function weekCounts(days) {
   const counts = new Map();
@@ -19,7 +22,16 @@ function weekCounts(days) {
 export default function Home() {
   const [weekFilter, setWeekFilter] = useState('all');
   const [query, setQuery] = useState('');
-  const { completedDays, toggleDay, resetProgress, percent } = useCourseProgress();
+  const {
+    completedDays,
+    toggleDay,
+    resetProgress,
+    exportProgress,
+    percent,
+    totalXp,
+    streak,
+    quizCorrectCount,
+  } = useCourseProgress();
 
   const weekCountMap = useMemo(() => weekCounts(CURRICULUM), []);
 
@@ -57,37 +69,55 @@ export default function Home() {
             <GradientStrong>Operate with confidence.</GradientStrong>
           </BlockQuoteLead>
           <div className="hero-links">
-            <Link className="btn" to="/projects">
-              View Capstone Tracks
-            </Link>
-            <a className="btn btn-ghost" href="#curriculum-table">
-              Jump to Day Plan
+            <a className="btn" href="#ps-sandbox">
+              ▶ Launch PowerShell Sandbox
             </a>
+            <Link className="btn btn-ghost" to="/drill">
+              ⚡ 5m Commute Drill
+            </Link>
+            <Link className="btn btn-ghost" to="/cheatsheet">
+              📖 Cheat Sheet
+            </Link>
+            <Link className="btn btn-ghost" to="/projects">
+              Capstone Tracks
+            </Link>
           </div>
         </div>
         <PowerShellGlyph />
       </header>
 
-      <section className="status-strip" aria-label="Program metrics">
+      <section className="status-strip status-strip-4" aria-label="Program metrics">
         <article>
           <strong>
-            <NumberTicker value={completedDays.length} />
+            <NumberTicker value={completedDays.length} suffix="/30" />
           </strong>
-          <span>Days Completed</span>
+          <span>Days Completed ({percent}%)</span>
         </article>
         <article>
           <strong>
-            <NumberTicker value={percent} suffix="%" />
+            <NumberTicker value={totalXp} suffix=" XP" />
           </strong>
-          <span>Progress</span>
+          <span>Operator XP</span>
         </article>
         <article>
           <strong>
-            <NumberTicker value={visibleDays.length} />
+            <NumberTicker value={streak.current} suffix="d" />
           </strong>
-          <span>Visible Days</span>
+          <span>Daily Streak (Best {streak.best}d)</span>
+        </article>
+        <article>
+          <strong>
+            <NumberTicker value={quizCorrectCount} />
+          </strong>
+          <span>Quiz Answers Mastered</span>
         </article>
       </section>
+
+      <PowerShellDailyToolkit initialTab="drill" />
+
+      <PowerShellSandbox />
+
+      <PowerShellQuiz />
 
       <p className="emphasis-line">
         <AnimatedGradientText>PowerShell mastery is repetition + reflection + real deliverables.</AnimatedGradientText>
@@ -117,9 +147,14 @@ export default function Home() {
           />
         </div>
 
-        <button className="btn btn-muted" type="button" onClick={resetProgress}>
-          Reset Progress
-        </button>
+        <div className="controls-btn-group">
+          <button className="btn btn-ghost" type="button" onClick={exportProgress}>
+            ⬇ Export JSON
+          </button>
+          <button className="btn btn-muted" type="button" onClick={resetProgress}>
+            Reset Progress
+          </button>
+        </div>
       </section>
 
       <section className="week-list" aria-label="Weekly outcomes">
