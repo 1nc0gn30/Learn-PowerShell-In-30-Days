@@ -5,10 +5,10 @@
   --line: #d7e3f6;
   --text: #10233f;
   --muted: #47658d;
-  --accent: #0078d4;
+  --accent: #0066b8;
   --accent-strong: #012456;
   --accent-soft: #e9f3ff;
-  --ok: #0a9952;
+  --ok: #047857;
   --shadow: 0 14px 34px rgb(1 36 86 / 0.08);
   --lesson-title-size: 1.28rem;
   --lesson-focus-size: 1.04rem;
@@ -25,6 +25,7 @@
   --accent: #4db3ff;
   --accent-strong: #8fceff;
   --accent-soft: #15385f;
+  --ok: #34d399;
   --shadow: 0 18px 42px rgb(0 0 0 / 0.35);
 }
 
@@ -236,9 +237,8 @@ a {
 }
 
 .text-animate span {
-  opacity: 0;
-  transform: translateY(6px);
-  animation: text-word-in 280ms ease forwards;
+  opacity: 1;
+  transform: none;
 }
 
 .text-stroke {
@@ -1660,6 +1660,51 @@ select {
   flex-wrap: wrap;
 }
 
+.footer-network {
+  margin-top: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 0.45rem;
+}
+
+.footer-network-label {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.footer-network-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem 0.6rem;
+  font-size: 0.8rem;
+}
+
+.footer-network-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0.25rem 0.4rem;
+  color: var(--accent-strong);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font-weight: 600;
+}
+
+.footer-network-links a[aria-current="page"] {
+  font-weight: 800;
+}
+
+.lesson-row {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 340px;
+}
+
 .footer-coffee-btn,
 .footer-sol-btn {
   min-height: 40px;
@@ -1751,7 +1796,7 @@ select {
   padding: 0.1rem 0.45rem;
   border-radius: 999px;
   background: var(--accent-soft);
-  color: var(--accent);
+  color: var(--accent-strong);
   border: 1px solid var(--line);
 }
 
@@ -1770,6 +1815,7 @@ select {
   flex-wrap: wrap;
 }
 
+.ps-toolkit-head h2,
 .ps-toolkit-head h3 {
   margin: 0.15rem 0 0;
   font-size: 1.12rem;

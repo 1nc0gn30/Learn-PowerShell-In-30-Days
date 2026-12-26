@@ -17,7 +17,7 @@ export default function Nav() {
               type="button"
               className="nav-drawer-btn"
               onClick={() => setDrawerOpen(true)}
-              aria-label="Open 30-day curriculum drawer"
+              aria-label="Days — Open 30-day curriculum drawer"
             >
               ☰ Days
             </button>
@@ -51,6 +51,7 @@ export default function Nav() {
             <div
               className="progress-rail"
               role="progressbar"
+              aria-label="30-day PowerShell course progress"
               aria-valuenow={percent}
               aria-valuemin={0}
               aria-valuemax={100}

@@ -3,44 +3,83 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Learn PowerShell in 30 Days — Open-Access PowerShell 7 Course &amp; Pipeline Lab</title>
-    <meta name="description" content="A practical, free, day-by-day learning path to build real PowerShell 7 automation skills in 30 days with an interactive pipeline composer, sandbox, and quizzes." />
+    <title>Learn PowerShell in 30 Days — Free Interactive Shell Course</title>
+    <meta
+      name="description"
+      content="Master PowerShell 7 in 30 days with free interactive labs, a 4-stage pipeline composer, SM-2 commute drills, and quizzes. Runs 100% locally in-browser."
+    />
     <meta name="author" content="Neal Frazier" />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="theme-color" content="#f4f8ff" />
     <link rel="canonical" href="https://learn-powershell-in-30-days.nealfrazier.tech/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Learn PowerShell in 30 Days" />
-    <meta property="og:title" content="Learn PowerShell in 30 Days — Open-Access PowerShell 7 Course &amp; Pipeline Lab" />
-    <meta property="og:description" content="A practical, free, day-by-day learning path to build real PowerShell 7 automation skills in 30 days with an interactive pipeline composer, sandbox, and quizzes." />
+    <meta property="og:title" content="Learn PowerShell in 30 Days — Free Interactive Shell Course" />
+    <meta
+      property="og:description"
+      content="Master PowerShell 7 in 30 days with free interactive labs, a 4-stage pipeline composer, SM-2 commute drills, and quizzes. Runs 100% locally in-browser."
+    />
     <meta property="og:url" content="https://learn-powershell-in-30-days.nealfrazier.tech/" />
-    <meta property="og:image" content="https://learn-powershell-in-30-days.nealfrazier.tech/og-image.png?v=20260421" />
-    <meta property="og:image:alt" content="Learn PowerShell in 30 Days preview image" />
+    <meta property="og:image" content="https://learn-powershell-in-30-days.nealfrazier.tech/og-image.png?v=20261226" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Learn PowerShell in 30 Days interactive PowerShell 7 course preview" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@1nc0gn30" />
     <meta name="twitter:creator" content="@1nc0gn30" />
-    <meta name="twitter:title" content="Learn PowerShell in 30 Days — Open-Access PowerShell 7 Course" />
-    <meta name="twitter:description" content="A practical, free, day-by-day learning path to build real PowerShell 7 skills in 30 days." />
-    <meta name="twitter:image" content="https://learn-powershell-in-30-days.nealfrazier.tech/og-image.png?v=20260421" />
+    <meta name="twitter:title" content="Learn PowerShell in 30 Days — Free Interactive Shell Course" />
+    <meta
+      name="twitter:description"
+      content="Master PowerShell 7 in 30 days with free interactive labs, a 4-stage pipeline composer, SM-2 commute drills, and quizzes."
+    />
+    <meta name="twitter:image" content="https://learn-powershell-in-30-days.nealfrazier.tech/og-image.png?v=20261226" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@graph": [
           {
-            "@type": ["Course", "WebApplication"],
+            "@type": "Course",
+            "@id": "https://learn-powershell-in-30-days.nealfrazier.tech/#course",
+            "name": "Learn PowerShell in 30 Days",
+            "url": "https://learn-powershell-in-30-days.nealfrazier.tech/",
+            "description": "Free 30-day PowerShell 7 automation curriculum with daily hands-on labs, an interactive 4-stage pipeline composer, spaced-repetition drills, and quizzes.",
+            "isAccessibleForFree": true,
+            "inLanguage": "en",
+            "educationalLevel": "Beginner to Intermediate",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD",
+              "availability": "https://schema.org/InStock",
+              "category": "Free"
+            },
+            "hasCourseInstance": {
+              "@type": "CourseInstance",
+              "courseMode": "online",
+              "courseWorkload": "P30D"
+            },
+            "provider": {
+              "@type": "Organization",
+              "name": "Neal Frazier Tech",
+              "url": "https://nullai.tech"
+            }
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://learn-powershell-in-30-days.nealfrazier.tech/#app",
             "name": "Learn PowerShell in 30 Days",
             "url": "https://learn-powershell-in-30-days.nealfrazier.tech/",
             "applicationCategory": "EducationalApplication",
             "operatingSystem": "Any (web browser)",
             "isAccessibleForFree": true,
-            "description": "30-day open-access PowerShell 7 curriculum with an interactive 4-stage pipeline composer, sandbox, and quizzes.",
+            "description": "In-browser PowerShell 7 sandbox, 4-stage object pipeline composer, SM-2 spaced-repetition flashcard drill, and 30-day curriculum tracker.",
             "offers": {
               "@type": "Offer",
               "price": "0",
               "priceCurrency": "USD"
             },
-            "provider": {
+            "creator": {
               "@type": "Organization",
               "name": "Neal Frazier Tech (@1nc0gn30)",
               "url": "https://nullai.tech"
@@ -48,21 +87,30 @@
           },
           {
             "@type": "FAQPage",
+            "@id": "https://learn-powershell-in-30-days.nealfrazier.tech/#faq",
             "mainEntity": [
               {
                 "@type": "Question",
-                "name": "Is Learn PowerShell in 30 Days free?",
+                "name": "Is Learn PowerShell in 30 Days completely free?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Yes. All 30 sessions, quizzes, and the interactive PowerShell 7 pipeline composer are 100% free with zero accounts or paywalls."
+                  "text": "Yes. All 30 daily lessons, the in-browser PowerShell sandbox, the 4-stage pipeline composer, commute drills, and quizzes are 100% free with zero accounts or paywalls."
                 }
               },
               {
                 "@type": "Question",
-                "name": "Does it store my data on a server?",
+                "name": "Does the PowerShell sandbox work without installing Windows PowerShell?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "No. Progress is stored locally in your browser via localStorage with zero tracking."
+                  "text": "Yes. The interactive sandbox and pipeline composer run client-side in any modern desktop or mobile browser so you can practice cmdlets, filtering, and object pipelines anywhere."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How is my 30-day study progress and XP saved?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "All completed days, streaks, XP, and spaced-repetition intervals stay locally in your browser's localStorage with one-click JSON export and zero external tracking."
                 }
               }
             ]
@@ -70,11 +118,27 @@
         ]
       }
     </script>
-      <link rel="stylesheet" href="/a11y/universal-a11y-i18n.css" />
+    <link rel="stylesheet" href="/a11y/universal-a11y-i18n.css" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="/a11y/universal-a11y-i18n.css" /></noscript>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="app-shell">
+        <main class="content">
+          <section class="page page-home">
+            <header class="hero hero-light">
+              <div>
+                <p class="eyebrow">Structured operator training • 30 sessions</p>
+                <h1>Learn PowerShell in 30 Days</h1>
+                <p class="hero-copy">A practical day-by-day path from shell basics to production-grade automation.</p>
+                <p class="blockquote-lead">Learn by building. Ship by documenting. Operate with confidence.</p>
+              </div>
+            </header>
+          </section>
+        </main>
+      </div>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
-      <script defer src="/a11y/universal-a11y-i18n.js"></script>
+    <script defer src="/a11y/universal-a11y-i18n.js"></script>
   </body>
 </html>

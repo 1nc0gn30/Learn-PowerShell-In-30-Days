@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
 
 export default function NumberTicker({ value, suffix = '' }) {
-  const [displayValue, setDisplayValue] = useState(0);
+  const [displayValue, setDisplayValue] = useState(value);
 
   useEffect(() => {
-    const duration = 700;
+    if (displayValue === value) return;
+    const duration = 500;
     const start = performance.now();
     const from = displayValue;
 

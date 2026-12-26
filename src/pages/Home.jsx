@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { useMemo, useState } from 'react';
+import { lazy, Suspense, useMemo, useState } from 'react';
 import useCourseProgress from '../hooks/useCourseProgress';
 import usePageMeta from '../hooks/usePageMeta';
 import { COURSE_SUBTITLE, COURSE_TITLE, CURRICULUM, REFERENCE_LIBRARY, WEEK_SUMMARIES } from '../data/curriculum';
@@ -9,9 +9,10 @@ import TextAnimate from '../components/ui/TextAnimate';
 import AnimatedGradientText from '../components/ui/AnimatedGradientText';
 import { HighlightChip, ItalicAccent, StrokeText } from '../components/ui/EmphasisText';
 import { BlockQuoteLead, GradientStrong, MarkerEmphasis, UnderlineAccent } from '../components/ui/TextDecor';
-import PowerShellSandbox from '../components/PowerShellSandbox';
-import PowerShellQuiz from '../components/PowerShellQuiz';
 import PowerShellDailyToolkit from '../components/PowerShellDailyToolkit';
+
+const PowerShellSandbox = lazy(() => import('../components/PowerShellSandbox'));
+const PowerShellQuiz = lazy(() => import('../components/PowerShellQuiz'));
 
 function weekCounts(days) {
   const counts = new Map();
@@ -50,8 +51,9 @@ export default function Home() {
   }, [query, weekFilter]);
 
   usePageMeta({
-    title: 'Learn PowerShell in 30 Days | Curriculum',
-    description: 'Complete 30-day PowerShell roadmap with daily labs, commands, deliverables, and capstone tracks.',
+    title: 'Learn PowerShell in 30 Days — Free Interactive Shell Course',
+    description:
+      'Master PowerShell 7 in 30 days with free interactive labs, a 4-stage pipeline composer, SM-2 commute drills, and quizzes. Runs 100% locally in-browser.',
     path: '/',
   });
 
@@ -115,9 +117,13 @@ export default function Home() {
 
       <PowerShellDailyToolkit initialTab="drill" />
 
-      <PowerShellSandbox />
+      <Suspense fallback={<div className="panel" aria-busy="true">Loading PowerShell Sandbox…</div>}>
+        <PowerShellSandbox />
+      </Suspense>
 
-      <PowerShellQuiz />
+      <Suspense fallback={<div className="panel" aria-busy="true">Loading PowerShell Quiz…</div>}>
+        <PowerShellQuiz />
+      </Suspense>
 
       <p className="emphasis-line">
         <AnimatedGradientText>PowerShell mastery is repetition + reflection + real deliverables.</AnimatedGradientText>

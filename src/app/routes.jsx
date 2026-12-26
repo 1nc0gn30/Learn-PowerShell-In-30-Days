@@ -1,9 +1,11 @@
+import { lazy, Suspense } from 'react';
 import { Route, Routes } from 'react-router-dom';
 import Home from '../pages/Home';
-import DayDetail from '../pages/DayDetail';
-import Projects from '../pages/Projects';
-import NotFound from '../pages/NotFound';
-import PowerShellDailyToolkit from '../components/PowerShellDailyToolkit';
+
+const DayDetail = lazy(() => import('../pages/DayDetail'));
+const Projects = lazy(() => import('../pages/Projects'));
+const NotFound = lazy(() => import('../pages/NotFound'));
+const PowerShellDailyToolkit = lazy(() => import('../components/PowerShellDailyToolkit'));
 
 function DrillPage() {
   return (
@@ -31,14 +33,16 @@ function PipelinePage() {
 
 export default function RoutesConfig() {
   return (
-    <Routes>
-      <Route path="/" element={<Home />} />
-      <Route path="/drill" element={<DrillPage />} />
-      <Route path="/cheatsheet" element={<CheatSheetPage />} />
-      <Route path="/pipeline" element={<PipelinePage />} />
-      <Route path="/day/:dayNumber" element={<DayDetail />} />
-      <Route path="/projects" element={<Projects />} />
-      <Route path="*" element={<NotFound />} />
-    </Routes>
+    <Suspense fallback={<div className="panel" aria-busy="true">Loading view…</div>}>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/drill" element={<DrillPage />} />
+        <Route path="/cheatsheet" element={<CheatSheetPage />} />
+        <Route path="/pipeline" element={<PipelinePage />} />
+        <Route path="/day/:dayNumber" element={<DayDetail />} />
+        <Route path="/projects" element={<Projects />} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </Suspense>
   );
 }

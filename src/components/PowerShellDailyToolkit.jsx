@@ -98,7 +98,7 @@ export function PowerShellCommuteDrillPanel() {
       <div className="ps-toolkit-head">
         <div>
           <p className="eyebrow">SM-2 SPACED REPETITION • OFFLINE</p>
-          <h3>⚡ 5-Minute PowerShell Commute Drill</h3>
+          <h2>⚡ 5-Minute PowerShell Commute Drill</h2>
         </div>
         <div className="ps-toolkit-controls">
           <button
@@ -208,7 +208,7 @@ export function PowerShellCommuteDrillPanel() {
             </span>
           </div>
 
-          <h4 className="ps-drill-prompt">{activeCard.prompt}</h4>
+          <h3 className="ps-drill-prompt">{activeCard.prompt}</h3>
 
           {activeCard.code && (
             <pre className="ps-code-block">
@@ -372,7 +372,7 @@ export function PowerShellCheatSheetPanel() {
       <div className="ps-toolkit-head">
         <div>
           <p className="eyebrow">INSTANT POCKET REFERENCE • 1-TAP COPY</p>
-          <h3>📖 PowerShell Pipelines, AD, Net &amp; File Cmdlets</h3>
+          <h2>📖 PowerShell Pipelines, AD, Net &amp; File Cmdlets</h2>
         </div>
         <span className="ps-cs-counter">
           {filtered.length}/{PS_CHEAT_SHEET.length} cmdlets
@@ -411,7 +411,7 @@ export function PowerShellCheatSheetPanel() {
               <div className="ps-cs-card-head">
                 <div>
                   <span className="ps-drill-cat">{item.category}</span>
-                  <h4>{item.title}</h4>
+                  <h3>{item.title}</h3>
                 </div>
                 <button
                   type="button"
